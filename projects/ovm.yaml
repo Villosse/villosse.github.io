@@ -13,9 +13,13 @@ highlights:
   - "Implemented profiling in OVM, allowing the legacy HAVM interpreter to be deprecated."
   - "Implementing an assembly to intermediate representation translator to test the Tiger Compiler's infinite-register assembly interpreter."
 
-# Project page only (optional):
-# details:
-#   - "A paragraph of the longer write-up. **Bold** and [links](https://example.com) work."
+details:
+  - "OVM runs programs written in Tree, the intermediate representation produced by EPITA's Tiger compiler. It parses high-level (HIR) and low-level (LIR) programs, can linearize HIR into LIR, statically checks label scopes and jumps, and evaluates the result on a simulated CPU with its own stack and heap. It was written by Damien Assire, Mael Cravero and Ghiles Ziat with support from [IRILL](https://www.irill.org/); I joined its maintainers in 2025."
+  - "**Profiling.** I added a profiler to the evaluator. It counts fetches and stores (to temporaries and to memory), binary operations, function calls, jumps, conditional jumps and syscalls, then prints a weighted cycle estimate. The report can be sent to any file descriptor and is also printed when a program stops on a runtime error. This made it possible to deprecate HAVM, the legacy interpreter."
+  - "**Memory and correctness.** Accessing the word just past the top of the heap used to succeed silently; it is now an error. I fixed standard library functions that allocated the wrong number of bytes and a substring that wrote its terminator in the wrong place. Division and modulo by zero now raise a runtime error pointing at the source location, and the static checker rejects conditional jumps unless both target labels are in scope."
+  - "**Tests and tooling.** I extended the test suite (memory, strings, characters, division by zero, static checks), added coverage reports with bisect_ppx, and reworked the Nix flake so OVM is packaged for every system."
+
+# Screenshots (optional):
 # images:
 #   - src: "/assets/projects/ovm/screenshot.png"   # file in public/assets/projects/ovm/
 #     alt: "What the image shows"

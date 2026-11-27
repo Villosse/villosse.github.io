@@ -6,6 +6,14 @@ import { RichText } from './ui/RichText';
 import { Highlights } from './ui/Highlights';
 import { projectPath } from '../utils/projects';
 
+// Clicking anywhere on a project card opens its page, except on the links inside
+// it (title, GitHub, Demo), which keep their own behaviour.
+const openProject = (e: React.MouseEvent, slug: string) => {
+    if ((e.target as HTMLElement).closest('a')) return;
+    if (e.ctrlKey || e.metaKey) window.open(projectPath(slug), '_blank');
+    else window.location.href = projectPath(slug);
+};
+
 export const Portfolio: React.FC = () => {
     const fullName = `${config.personal.name} ${config.personal.surname}`;
     const initials = `${config.personal.name[0]}${config.personal.surname[0]}`.toUpperCase();
@@ -158,13 +166,10 @@ export const Portfolio: React.FC = () => {
                     <h2 className="section-title">Projects</h2>
                     <div className="project-grid">
                         {config.projects.map((p) => (
-                            <article key={p.slug} className="project-item">
+                            <article key={p.slug} className="project-item" onClick={(e) => openProject(e, p.slug)}>
                                 <div className="project-top">
                                     <a href={projectPath(p.slug)} className="project-title">{p.title}</a>
                                     <div className="project-links">
-                                        <a href={projectPath(p.slug)} className="project-link">
-                                            Details
-                                        </a>
                                         {p.github && (
                                             <a href={p.github} target="_blank" rel="noopener noreferrer" className="project-link">
                                                 GitHub
